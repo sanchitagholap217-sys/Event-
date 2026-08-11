@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI College Event Management System</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#f4f6ff;
+    color:#222;
+    transition:.3s;
+}
+
+body.dark{
+    background:#111827;
+    color:#fff;
+}
+
+body.dark .box,
+body.dark .card{
+    background:#1f2937;
+    color:#fff;
+}
+
+body.dark input,
+body.dark select,
+body.dark textarea{
+    background:#374151;
+    color:#fff;
+    border-color:#6b7280;
+}
+
+/* HEADER */
+
+header{
+    position:sticky;
+    top:0;
+    z-index:1000;
+    background:linear-gradient(135deg,#4b2bbd,#007bff);
+    color:white;
+    padding:15px 5%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.logo{
+    font-size:22px;
+    font-weight:bold;
+}
+
+nav{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:5px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    padding:9px 11px;
+    border-radius:6px;
+}
+
+nav a:hover{
+    background:rgba(255,255,255,.2);
+}
+
+.theme{
+    border:0;
+    padding:9px 12px;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+/* HERO */
+
+.hero{
+    min-height:500px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    color:white;
+    padding:40px 20px;
+
+    background:
+    linear-gradient(rgba(36,45,130,.78),rgba(0,105,220,.78)),
+    url("https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=1400&q=80");
+
+    background-size:cover;
+    background-position:center;
+}
+
+.hero h1{
+    font-size:45px;
+    margin-bottom:15px;
+}
+
+.hero p{
+    font-size:20px;
+    margin-bottom:25px;
+}
+
+/* COMMON */
+
+section{
+    padding:60px 6%;
+}
+
+.title{
+    text-align:center;
+    font-size:30px;
+    color:#4b2bbd;
+    margin-bottom:30px;
+}
+
+body.dark .title{
+    color:#93c5fd;
+}
+
+.box{
+    max-width:850px;
+    margin:auto;
+    background:white;
+    padding:30px;
+    border-radius:12px;
+    box-shadow:0 5px 20px rgba(0,0,0,.12);
+}
+
+.box p{
+    line-height:1.7;
+    margin-bottom:15px;
+}
+
+/* BUTTON */
+
+.btn{
+    display:inline-block;
+    border:0;
+    background:#007bff;
+    color:white;
+    padding:12px 20px;
+    border-radius:7px;
+    cursor:pointer;
+    text-decoration:none;
+    margin:5px;
+}
+
+.btn:hover{
+    opacity:.85;
+}
+
+.green{
+    background:#198754;
+}
+
+.red{
+    background:#dc3545;
+}
+
+/* EVENTS */
+
+.search{
+    max-width:600px;
+    margin:0 auto 30px;
+}
+
+input,
+select,
+textarea{
+    width:100%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:7px;
+    margin:8px 0 15px;
+}
+
+textarea{
+    min-height:110px;
+    resize:vertical;
+}
+
+label{
+    font-weight:bold;
+}
+
+.events{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:white;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 5px 18px rgba(0,0,0,.12);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.card img{
+    width:100%;
+    height:170px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:20px;
+}
+
+.card h3{
+    color:#4b2bbd;
+    margin-bottom:10px;
+}
+
+.card p{
+    margin:7px 0;
+}
+
+/* TABLE */
+
+.table-wrap{
+    overflow-x:auto;
+    margin-top:25px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+}
+
+body.dark table{
+    background:#1f2937;
+}
+
+th,
+td{
+    border:1px solid #ddd;
+    padding:10px;
+    text-align:left;
+}
+
+body.dark th,
+body.dark td{
+    border-color:#4b5563;
+}
+
+th{
+    background:#4b2bbd;
+    color:white;
+}
+
+/* CONTACT */
+
+.contact{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.contact .box{
+    text-align:center;
+}
+
+.contact h3{
+    color:#4b2bbd;
+    margin-bottom:10px;
+}
+
+/* FOOTER */
+
+footer{
+    background:#202020;
+    color:white;
+    text-align:center;
+    padding:25px;
+}
+
+footer p{
+    margin:5px;
+}
+
+/* MESSAGE */
+
+#message{
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    background:#198754;
+    color:white;
+    padding:15px 20px;
+    border-radius:8px;
+    display:none;
+    z-index:2000;
+}
+
+/* MOBILE */
+
+@media(max-width:700px){
+
+    header{
+        justify-content:center;
+    }
+
+    .logo{
+        width:100%;
+        text-align:center;
+    }
+
+    .hero h1{
+        font-size:32px;
+    }
+
+    .hero p{
+        font-size:17px;
+    }
+
+    section{
+        padding:45px 5%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+<div class="logo">
+🤖 AI Event Manager
+</div>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#events">Events</a>
+<a href="#register">Register</a>
+<a href="#login">Login</a>
+<a href="#admin">Admin</a>
+<a href="#contact">Contact</a>
+<a href="#logout">Logout</a>
+</nav>
+
+<button class="theme" onclick="toggleDark()">
+🌙 / ☀️
+</button>
+
+</header>
+
+
+<!-- HOME -->
+
+<section id="home" class="hero">
+
+<div>
+
+<h1>
+AI College Event Management System
+</h1>
+
+<p>
+Smart platform to discover, register and manage college events.
+</p>
+
+<a href="#events" class="btn">
+View Events
+</a>
+
+<a href="#register" class="btn green">
+Register Now
+</a>
+
+</div>
+
+</section>
+
+
+<!-- ABOUT -->
+
+<section id="about">
+
+<h2 class="title">
+About Project
+</h2>
+
+<div class="box">
+
+<p>
+<strong>AI College Event Management System</strong>
+is a web-based application designed to make college event management easy and efficient.
+</p>
+
+<p>
+Students can view events, search events, register for events and login to the system.
+</p>
+
+<p>
+The system can be extended with AI/ML features such as event recommendation,
+student interest analysis and smart event search.
+</p>
+
+<h3>Technology Stack</h3>
+
+<p>
+HTML5 • CSS3 • JavaScript • LocalStorage • AI/ML Concepts
+</p>
+
+</div>
+
+</section>
+
+
+<!-- EVENTS -->
+
+<section id="events">
+
+<h2 class="title">
+Upcoming Events
+</h2>
+
+<div class="search">
+
+<input
+id="search"
+type="text"
+placeholder="🔍 Search event..."
+oninput="searchEvents()">
+
+</div>
+
+<div class="events">
+
+
+<!-- EVENT 1 -->
+
+<div class="card event">
+
+<img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=80">
+
+<div class="card-content">
+
+<h3>AI & ML Workshop</h3>
+
+<p>📅 15 August 2026</p>
+
+<p>📍 AMP College</p>
+
+<p>Artificial Intelligence and Machine Learning workshop.</p>
+
+<button class="btn"
+onclick="chooseEvent('AI & ML Workshop')">
+Register
+</button>
+
+</div>
+
+</div>
+
+
+<!-- EVENT 2 -->
+
+<div class="card event">
+
+<img src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=800&q=80">
+
+<div class="card-content">
+
+<h3>Tech Fest 2026</h3>
+
+<p>📅 20 August 2026</p>
+
+<p>📍 College Auditorium</p>
+
+<p>Coding, technology and innovation competitions.</p>
+
+<button class="btn"
+onclick="chooseEvent('Tech Fest 2026')">
+Register
+</button>
+
+</div>
+
+</div>
+
+
+<!-- EVENT 3 -->
+
+<div class="card event">
+
+<img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=800&q=80">
+
+<div class="card-content">
+
+<h3>Cultural Festival</h3>
+
+<p>📅 25 August 2026</p>
+
+<p>📍 College Ground</p>
+
+<p>Music, dance, drama and cultural activities.</p>
+
+<button class="btn"
+onclick="chooseEvent('Cultural Festival')">
+Register
+</button>
+
+</div>
+
+</div>
+
+
+<!-- EVENT 4 -->
+
+<div class="card event">
+
+<img src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=800&q=80">
+
+<div class="card-content">
+
+<h3>Hackathon 2026</h3>
+
+<p>📅 30 August 2026</p>
+
+<p>📍 Computer Lab</p>
+
+<p>Build innovative software solutions.</p>
+
+<button class="btn"
+onclick="chooseEvent('Hackathon 2026')">
+Register
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- REGISTER -->
+
+<section id="register">
+
+<h2 class="title">
+Student Registration
+</h2>
+
+<div class="box">
+
+<form onsubmit="registerStudent(event)">
+
+<label>Full Name</label>
+
+<input
+id="name"
+type="text"
+placeholder="Enter full name"
+required>
+
+
+<label>Email</label>
+
+<input
+id="email"
+type="email"
+placeholder="Enter email"
+required>
+
+
+<label>Mobile Number</label>
+
+<input
+id="mobile"
+type="tel"
+pattern="[0-9]{10}"
+placeholder="10 digit mobile number"
+required>
+
+
+<label>Course</label>
+
+<select id="course" required>
+
+<option value="">
+Select Course
+</option>
+
+<option>AIML</option>
+<option>Computer Engineering</option>
+<option>IT</option>
+<option>Mechanical Engineering</option>
+<option>Civil Engineering</option>
+
+</select>
+
+
+<label>Event</label>
+
+<select id="eventName" required>
+
+<option value="">
+Select Event
+</option>
+
+<option>AI & ML Workshop</option>
+<option>Tech Fest 2026</option>
+<option>Cultural Festival</option>
+<option>Hackathon 2026</option>
+
+</select>
+
+
+<button class="btn green" type="submit">
+Submit Registration
+</button>
+
+</form>
+
+</div>
+
+</section>
+
+
+<!-- LOGIN -->
+
+<section id="login">
+
+<h2 class="title">
+Student Login
+</h2>
+
+<div class="box">
+
+<form onsubmit="login(event)">
+
+<label>Email</label>
+
+<input
+id="loginEmail"
+type="email"
+placeholder="Enter email"
+required>
+
+
+<label>Password</label>
+
+<input
+id="loginPassword"
+type="password"
+placeholder="Enter password"
+required>
+
+
+<button class="btn" type="submit">
+Login
+</button>
+
+</form>
+
+<p>
+Demo: Any valid email and password will work.
+</p>
+
+</div>
+
+</section>
+
+
+<!-- ADMIN -->
+
+<section id="admin">
+
+<h2 class="title">
+Admin Dashboard
+</h2>
+
+<div class="box">
+
+<h3>
+Add New Event
+</h3>
+
+<form onsubmit="addEvent(event)">
+
+<label>Event Name</label>
+
+<input
+id="newEvent"
+type="text"
+placeholder="Event name"
+required>
+
+
+<label>Date</label>
+
+<input
+id="newDate"
+type="date"
+required>
+
+
+<label>Venue</label>
+
+<input
+id="newVenue"
+type="text"
+placeholder="Venue"
+required>
+
+
+<button class="btn green">
+Add Event
+</button>
+
+</form>
+
+</div>
+
+
+<div class="table-wrap">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Name</th>
+<th>Email</th>
+<th>Mobile</th>
+<th>Course</th>
+<th>Event</th>
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody id="students">
+</tbody>
+
+</table>
+
+</div>
+
+</section>
+
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+<h2 class="title">
+Contact Us
+</h2>
+
+<div class="contact">
+
+<div class="box">
+
+<h3>📞 Phone</h3>
+
+<p>
++91 9876543210
+</p>
+
+</div>
+
+<div class="box">
+
+<h3>📧 Email</h3>
+
+<p>
+collegeevent@example.com
+</p>
+
+</div>
+
+<div class="box">
+
+<h3>📍 Address</h3>
+
+<p>
+AMP College, Maharashtra, India
+</p>
+
+</div>
+
+</div>
+
+
+<br>
+
+
+<div class="box">
+
+<h3>
+Send Message
+</h3>
+
+<form onsubmit="sendMessage(event)">
+
+<input
+id="contactName"
+type="text"
+placeholder="Your Name"
+required>
+
+<input
+id="contactEmail"
+type="email"
+placeholder="Your Email"
+required>
+
+<textarea
+id="contactMessage"
+placeholder="Your Message"
+required>
+</textarea>
+
+<button class="btn">
+Send Message
+</button>
+
+</form>
+
+</div>
+
+</section>
+
+
+<!-- LOGOUT -->
+
+<section id="logout">
+
+<h2 class="title">
+Logout
+</h2>
+
+<div class="box" style="text-align:center;">
+
+<h2>
+👋 Logout
+</h2>
+
+<p>
+Click the button below to logout from the system.
+</p>
+
+<button
+class="btn red"
+onclick="logoutUser()">
+
+🚪 Logout
+
+</button>
+
+</div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+<p>
+© 2026 AI College Event Management System
+</p>
+
+<p>
+AIML Final Year Project
+</p>
+
+</footer>
+
+
+<div id="message"></div>
+
+
+<script>
+
+/* DARK MODE */
+
+function toggleDark(){
+
+    document.body.classList.toggle("dark");
+
+    if(document.body.classList.contains("dark")){
+
+        localStorage.setItem("dark","yes");
+
+    }else{
+
+        localStorage.setItem("dark","no");
+
+    }
+}
+
+if(localStorage.getItem("dark")==="yes"){
+
+    document.body.classList.add("dark");
+
+}
+
+
+/* MESSAGE */
+
+function message(text){
+
+    const box =
+    document.getElementById("message");
+
+    box.innerText=text;
+
+    box.style.display="block";
+
+    setTimeout(function(){
+
+        box.style.display="none";
+
+    },2500);
+
+}
+
+
+/* CHOOSE EVENT */
+
+function chooseEvent(name){
+
+    document.getElementById("eventName").value=name;
+
+    document.getElementById("register")
+    .scrollIntoView({
+        behavior:"smooth"
+    });
+
+}
+
+
+/* REGISTER */
+
+function registerStudent(e){
+
+    e.preventDefault();
+
+    const student={
+
+        name:document.getElementById("name").value,
+
+        email:document.getElementById("email").value,
+
+        mobile:document.getElementById("mobile").value,
+
+        course:document.getElementById("course").value,
+
+        event:document.getElementById("eventName").value
+
+    };
+
+
+    let list =
+    JSON.parse(
+        localStorage.getItem("students")
+    ) || [];
+
+
+    list.push(student);
+
+
+    localStorage.setItem(
+        "students",
+        JSON.stringify(list)
+    );
+
+
+    message("✅ Registration Successful!");
+
+    document.querySelector(
+        "#register form"
+    ).reset();
+
+
+    showStudents();
+
+}
+
+
+/* SHOW STUDENTS */
+
+function showStudents(){
+
+    const tbody =
+    document.getElementById("students");
+
+
+    let list =
+    JSON.parse(
+        localStorage.getItem("students")
+    ) || [];
+
+
+    tbody.innerHTML="";
+
+
+    list.forEach(function(s,index){
+
+        const row =
+        document.createElement("tr");
+
+
+        row.innerHTML=
+
+        "<td>"+escapeHTML(s.name)+"</td>"+
+        "<td>"+escapeHTML(s.email)+"</td>"+
+        "<td>"+escapeHTML(s.mobile)+"</td>"+
+        "<td>"+escapeHTML(s.course)+"</td>"+
+        "<td>"+escapeHTML(s.event)+"</td>"+
+        "<td>"+
+        "<button class='btn red' onclick='deleteStudent("+index+")'>"+
+        "Delete"+
+        "</button>"+
+        "</td>";
+
+
+        tbody.appendChild(row);
+
+    });
+
+}
+
+
+/* SAFE TEXT */
+
+function escapeHTML(text){
+
+    return String(text)
+    .replace(/&/g,"&amp;")
+    .replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;")
+    .replace(/'/g,"&#039;");
+
+}
+
+
+/* DELETE */
+
+function deleteStudent(index){
+
+    let list =
+    JSON.parse(
+        localStorage.getItem("students")
+    ) || [];
+
+
+    list.splice(index,1);
+
+
+    localStorage.setItem(
+        "students",
+        JSON.stringify(list)
+    );
+
+
+    showStudents();
+
+    message("🗑️ Registration Deleted!");
+
+}
+
+
+/* LOGIN */
+
+function login(e){
+
+    e.preventDefault();
+
+
+    const email =
+    document.getElementById(
+        "loginEmail"
+    ).value;
+
+
+    const password =
+    document.getElementById(
+        "loginPassword"
+    ).value;
+
+
+    if(email && password){
+
+        localStorage.setItem(
+            "loggedIn",
+            "true"
+        );
+
+        localStorage.setItem(
+            "userEmail",
+            email
+        );
+
+
+        message("✅ Login Successful!");
+
+
+        document.querySelector(
+            "#login form"
+        ).reset();
+
+
+        setTimeout(function(){
+
+            document.getElementById(
+                "logout"
+            ).scrollIntoView({
+
+                behavior:"smooth"
+
+            });
+
+        },700);
+
+    }
+
+}
+
+
+/* LOGOUT */
+
+function logoutUser(){
+
+    localStorage.removeItem(
+        "loggedIn"
+    );
+
+    localStorage.removeItem(
+        "userEmail"
+    );
+
+
+    message("🚪 Logout Successful!");
+
+
+    setTimeout(function(){
+
+        document.getElementById(
+            "login"
+        ).scrollIntoView({
+
+            behavior:"smooth"
+
+        });
+
+    },700);
+
+}
+
+
+/* SEARCH */
+
+function searchEvents(){
+
+    const value =
+    document.getElementById(
+        "search"
+    ).value.toLowerCase();
+
+
+    document.querySelectorAll(
+        ".event"
+    ).forEach(function(card){
+
+        const text =
+        card.innerText.toLowerCase();
+
+
+        card.style.display =
+        text.includes(value)
+        ? "block"
+        : "none";
+
+    });
+
+}
+
+
+/* ADD EVENT */
+
+function addEvent(e){
+
+    e.preventDefault();
+
+
+    const name =
+    document.getElementById(
+        "newEvent"
+    ).value;
+
+
+    const date =
+    document.getElementById(
+        "newDate"
+    ).value;
+
+
+    const venue =
+    document.getElementById(
+        "newVenue"
+    ).value;
+
+
+    let events =
+    JSON.parse(
+        localStorage.getItem(
+            "customEvents"
+        )
+    ) || [];
+
+
+    events.push({
+
+        name:name,
+        date:date,
+        venue:venue
+
+    });
+
+
+    localStorage.setItem(
+        "customEvents",
+        JSON.stringify(events)
+    );
+
+
+    message("✅ Event Added Successfully!");
+
+
+    document.querySelector(
+        "#admin form"
+    ).reset();
+
+}
+
+
+/* CONTACT */
+
+function sendMessage(e){
+
+    e.preventDefault();
+
+
+    message(
+        "✅ Message Sent Successfully!"
+    );
+
+
+    document.querySelector(
+        "#contact form"
+    ).reset();
+
+}
+
+
+/* LOAD */
+
+showStudents();
+
+</script>
+
+</body>
+</html>
